@@ -9,7 +9,8 @@ import {
   type PowerStatus,
 } from './buildings';
 
-export type WeatherKind = 'sunny' | 'partlyCloudy' | 'overcast';
+import type { WeatherKind } from '../data/abeokutaIrradiance';
+export type { WeatherKind };
 
 interface CityCanvasProps {
   width?: number;
@@ -33,14 +34,9 @@ function dayNightOverlay(hour: number): string {
 }
 
 function weatherOverlay(weather: WeatherKind): { fill: string; cloudCount: number } {
-  switch (weather) {
-    case 'sunny':
-      return { fill: 'rgba(255,255,255,0)', cloudCount: 0 };
-    case 'partlyCloudy':
-      return { fill: 'rgba(255,255,255,0.05)', cloudCount: 3 };
-    case 'overcast':
-      return { fill: 'rgba(180,180,200,0.18)', cloudCount: 7 };
-  }
+  if (weather === 'sunny') return { fill: 'rgba(255,255,255,0)', cloudCount: 0 };
+  if (weather === 'partlyCloudy') return { fill: 'rgba(255,255,255,0.05)', cloudCount: 3 };
+  return { fill: 'rgba(180,180,200,0.18)', cloudCount: 7 };
 }
 
 export function CityCanvas({
