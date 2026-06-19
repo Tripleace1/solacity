@@ -1,0 +1,24 @@
+.solacity-shell {
+  max-width: 720px;
+  margin: 4rem auto;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.solacity-shell h1 {
+  margin-bottom: 0.25rem;
+  font-size: 2.25rem;
+}
+
+.solacity-shell header p {
+  margin-top: 0;
+  opacity: 0.75;
+}
+
+.solacity-shell main {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 12px;
+}
