@@ -1,26 +1,30 @@
+import { useTranslation } from 'react-i18next';
 import { useDesignStore } from '../state/designStore';
 import type { BatteryChemistry } from '../engine/types';
 
+const CHEMISTRIES: BatteryChemistry[] = ['lithium-ion', 'lead-acid'];
+
 export function BatterySelector() {
+  const { t } = useTranslation();
   const { battery, setBatteryCapacity, setBatteryChemistry, setMaxDoD } = useDesignStore();
   const dodLimit = battery.chemistry === 'lithium-ion' ? 0.9 : 0.5;
 
   return (
     <fieldset className="design-fieldset">
-      <legend>Battery storage</legend>
+      <legend>{t('battery.title')}</legend>
       <label>
-        Capacity: <strong>{battery.capacityKWh} kWh</strong>
+        {t('battery.capacity')}: <strong>{battery.capacityKWh} kWh</strong>
         <input
           type="range"
           min={2}
-          max={40}
+          max={60}
           step={1}
           value={battery.capacityKWh}
           onChange={(e) => setBatteryCapacity(Number(e.target.value))}
         />
       </label>
       <label>
-        Chemistry:
+        {t('battery.chemistry')}:
         <select
           value={battery.chemistry}
           onChange={(e) => {
@@ -30,12 +34,15 @@ export function BatterySelector() {
             if (battery.maxDoD > limit) setMaxDoD(limit);
           }}
         >
-          <option value="lithium-ion">Lithium-ion (high DoD, premium)</option>
-          <option value="lead-acid">Lead-acid (cheaper, shorter life)</option>
+          {CHEMISTRIES.map((c) => (
+            <option key={c} value={c}>
+              {t(`battery.chemistries.${c}`)}
+            </option>
+          ))}
         </select>
       </label>
       <label>
-        Depth of discharge: <strong>{Math.round(battery.maxDoD * 100)}%</strong>
+        {t('battery.maxDoD')}: <strong>{Math.round(battery.maxDoD * 100)}%</strong>
         <input
           type="range"
           min={0.3}
@@ -44,7 +51,7 @@ export function BatterySelector() {
           value={battery.maxDoD}
           onChange={(e) => setMaxDoD(Number(e.target.value))}
         />
-        <span className="hint">Cap: {Math.round(dodLimit * 100)}% for chosen chemistry</span>
+        <span className="hint">{t('battery.dodHint')}</span>
       </label>
     </fieldset>
   );

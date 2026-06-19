@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useTranslation } from 'react-i18next';
 import type { PrioritizedLoad } from '../engine/types';
 
 interface LoadProfileChartProps {
@@ -22,6 +23,7 @@ const PRIORITY_COLORS = {
 } as const;
 
 export function LoadProfileChart({ loads, height = 220 }: LoadProfileChartProps) {
+  const { t } = useTranslation();
   const data = Array.from({ length: 24 }, (_, h) => {
     const row: Record<string, number | string> = { hour: `${h}:00` };
     for (const load of loads) {
@@ -32,7 +34,7 @@ export function LoadProfileChart({ loads, height = 220 }: LoadProfileChartProps)
 
   return (
     <div>
-      <h4 style={{ margin: '0 0 0.5rem' }}>School load profile (kWh/h)</h4>
+      <h4 style={{ margin: '0 0 0.5rem' }}>{t('loads.title')}</h4>
       <ResponsiveContainer width="100%" height={height}>
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(127,127,127,0.2)" />

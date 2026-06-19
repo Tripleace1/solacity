@@ -10,6 +10,7 @@ interface DesignState {
   setBatteryCapacity: (c: number) => void;
   setBatteryChemistry: (c: BatteryConfig['chemistry']) => void;
   setMaxDoD: (d: number) => void;
+  applyStarter: (pv: PvConfig, battery: BatteryConfig) => void;
 }
 
 export const useDesignStore = create<DesignState>((set) => ({
@@ -21,4 +22,5 @@ export const useDesignStore = create<DesignState>((set) => ({
   setBatteryCapacity: (c) => set((s) => ({ battery: { ...s.battery, capacityKWh: c } })),
   setBatteryChemistry: (c) => set((s) => ({ battery: { ...s.battery, chemistry: c } })),
   setMaxDoD: (d) => set((s) => ({ battery: { ...s.battery, maxDoD: d } })),
+  applyStarter: (pv, battery) => set({ pv, battery }),
 }));
